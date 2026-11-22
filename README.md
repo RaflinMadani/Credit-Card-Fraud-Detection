@@ -14,12 +14,12 @@ Eksperimen utama memakai sampel stratified acak 100.000 transaksi dari sumber ya
 
 ## Anggota tim dan kontribusi
 
-| Nama | NIM | Kontribusi |
-|---|---|---|
-| Farabian Nabil Alauzi | 123240058 | Pengembangan setupV2: persiapan data, EDA awal, cleaning, dan preprocessing. |
-| Waladi Lintang Novianto | 123240065 | Penyusunan materi presentasi/PPT progres dan penyajian hasil proyek. |
-| Raflin Madani | 123240078 | Penyusunan materi presentasi/PPT progres dan penyajian hasil proyek. |
-| Raihan Buono Putra | 123240090 | Pengembangan notebook 00, 01, 03, dan 04: EDA, pemodelan SVM/RF, validasi, evaluasi, dan analisis perbandingan. |
+| Nama | NIM | Tanggung jawab materi | Cakupan |
+|---|---|---|---|
+| Raflin Madani | 123240078 | Business Understanding | Permasalahan fraud, stakeholder, rumusan masalah, tujuan dan metrik keberhasilan, manfaat bisnis, risiko, serta batasan proyek. |
+| Farabian Nabil Alauzi | 123240058 | Data Understanding dan Data Preprocessing | Sumber dan karakteristik dataset, arti fitur, EDA, audit kualitas dan cleaning sebelum/sesudah, pembagian data, scaling, penanganan imbalance, serta alasan seleksi fitur. |
+| Raihan Buono Putra | 123240090 | Modelling | Alasan pemilihan SVM dan Random Forest, parameter model, cross-validation, hyperparameter tuning, proses training, serta penyimpanan model dan preprocessing. |
+| Waladi Lintang Novianto | 123240065 | Evaluation dan Conclusion | Precision, recall, F1-score, PR-AUC/AP, confusion matrix dan grafik evaluasi, perbandingan serta dasar pemilihan model, interpretasi hasil bisnis, kesimpulan, keterbatasan, dan tindak lanjut. |
 
 ## Pertanyaan proyek
 
