@@ -1,8 +1,11 @@
-# Python 3.13.7
-pandas==3.0.5
-numpy==2.3.5
-scikit-learn==1.9.0
+# Tested with Python 3.12.10. Match these versions when loading the saved models.
+pandas==3.0.6
+numpy==2.5.3
+scikit-learn==1.9.1
 scipy==1.18.1
-matplotlib==3.11.1
+matplotlib==3.11.2
 seaborn==0.13.2
+joblib==1.6.0
+ipython==9.17.1
+# Notebook interface; analysis was executed through IPython.
 jupyter

@@ -1,0 +1,3 @@
+Versi,Algoritma,Parameter,Pilihan tersimpan
+Model 1k (03),SVM linear,C=0.1,SVM linear
+Model 100k (04),Random Forest,"Pohon=100, depth=None",Random Forest
