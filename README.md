@@ -12,6 +12,21 @@ Eksperimen utama memakai sampel stratified acak 100.000 transaksi dari sumber ya
 
 [Notebook 03](03_proyek_akhir_svm_random_forest.ipynb) menyimpan eksperimen pendahuluan 1k. [Notebook 00](00_perbandingan_model_1k_100k_dataset_full.ipynb) adalah lampiran prediksi seluruh dataset bersih memakai dua model pilihan yang sudah tersimpan. Hasil lampiran bukan pengganti hasil test terpisah pada notebook 04.
 
+## Eksperimen lanjutan di branch codex/eksperimen-fraud-rf-svm
+
+Branch ini menambahkan percobaan ukuran latih, seleksi fitur, tuning RF/SVM, dan penjelasan PR-AUC. **Acuan proyek tetap RF Notebook 04 dari main**. RF 180k dari Notebook 05 memberi hasil test historis tertinggi sejauh ini.
+
+| Hasil pada test yang sama | PR-AUC | Precision | Recall | Fraud ditemukan | Terlewat | Alarm keliru |
+|---|---:|---:|---:|---:|---:|---:|
+| Acuan main — RF Notebook 04 | 0,7872 | 95,83% | 69,70% | 23 | 10 | 1 |
+| **RF 180k / 30 fitur / bobot asli — Notebook 05** | **0,8045** | **96,30%** | **78,79%** | **26** | **7** | **1** |
+| RF 180k / 30 fitur / hasil tuning — Notebook 08 | 0,7905 | 92,86% | 78,79% | 26 | 7 | 2 |
+| RF penuh / konfigurasi Notebook 08 — Notebook 10 dan 11 | 0,7908 | 92,86% | 78,79% | 26 | 7 | 2 |
+
+[Baca perubahan per notebook, rincian tuning, dan kesimpulan](docs/eksperimen-lanjutan.md) · [Lihat kurva PR/ROC](docs/figures/kurva-pr-dan-roc.png) · [Unduh CSV metrik test](hasil_eksperimen_lanjutan/ringkasan_test.csv).
+
+![Perbandingan PR-AUC, alarm keliru, dan fraud terlewat](docs/figures/perbandingan-hasil-test.png)
+
 ## Anggota tim dan kontribusi
 
 | Nama | NIM | Tanggung jawab materi | Cakupan |
@@ -57,8 +72,8 @@ Terdapat **31 kolom: 30 fitur input dan 1 target**. Proyek tidak menghitung ulan
 | [04_proyek_akhir_100000_svm_random_forest.ipynb](04_proyek_akhir_100000_svm_random_forest.ipynb) | Laporan akhir utama; eksperimen 100k dengan test terpisah. |
 | [03_proyek_akhir_svm_random_forest.ipynb](03_proyek_akhir_svm_random_forest.ipynb) | Laporan eksperimen pendahuluan 1k. |
 | [00_perbandingan_model_1k_100k_dataset_full.ipynb](00_perbandingan_model_1k_100k_dataset_full.ipynb) | Lampiran prediksi seluruh dataset; memuat model tersimpan tanpa training ulang. |
-| [01_eda.ipynb](01_eda.ipynb), [02_feature_selection.ipynb](02_feature_selection.ipynb), [setupV2.ipynb](setupV2.ipynb) | Riwayat EDA, seleksi fitur, dan persiapan data. Keputusan akhir mengacu notebook 04. |
-| [01_eda_representativitas_bias_uts.ipynb](01_eda_representativitas_bias_uts.ipynb) | Studi terpisah sampel acak untuk tugas UTS; bukan evaluasi sampel modeling 04. |
+| `01_eda.ipynb`, `02_feature_selection.ipynb`, `setupV2.ipynb` | Riwayat EDA, seleksi fitur, dan persiapan data. Keputusan akhir mengacu notebook 04. |
+| `01_eda_representativitas_bias_uts.ipynb` | Studi terpisah sampel acak untuk tugas UTS; bukan evaluasi sampel modeling 04. |
 | `creditcard_100000.csv` | Sampel kerja 100k: 99.833 normal dan 167 fraud. |
 | `creditcard_1000.csv` | Subset awal: 508 normal dan 492 fraud sebelum deduplikasi. |
 | `creditcard_full_clean.csv.gz` | Seluruh 283.726 transaksi bersih, dikompres tanpa mengubah isi CSV. |
@@ -81,7 +96,7 @@ python -m pip install -r requirements.txt
 python -m jupyter notebook
 ```
 
-Notebook juga dapat dibuka melalui VS Code dengan kernel Python yang berisi dependensi tersebut. File dataset 100k dan full terkompresi berukuran di atas batas unggah browser GitHub; gunakan Git untuk mendapatkan paket lengkap. File tersebut berada di bawah batas ukuran berkas Git biasa.
+Notebook juga dapat dibuka melalui VS Code dengan kernel Python yang berisi dependensi tersebut. File data 100k dan data penuh disiapkan secara lokal. Ikuti [langkah reproduksi](docs/eksperimen-lanjutan.md#reproduksi-eksperimen) untuk membuat kedua CSV dari sumber.
 
 ### 2. Laporan utama: notebook 04
 
@@ -90,7 +105,7 @@ Notebook juga dapat dibuka melalui VS Code dengan kernel Python yang berisi depe
 3. Gunakan **Restart Kernel and Run All** untuk mereproduksi training, validasi, tuning, dan evaluasi.
 4. Tabel/grafik hasil eksekusi yang sudah tersimpan dapat dibaca tanpa mengulang training.
 
-CSV 100k sudah disediakan. Sel `buat_sampel_ulang = False` dilewati secara default. Untuk mereproduksi pembuatan sampel dari sumber, unduh `creditcard.csv` asli dari Kaggle, letakkan pada `../archive/creditcard.csv`, lalu aktifkan sel tersebut. Kode menghapus duplikat, mengambil 100.000 transaksi secara stratified dengan seed 42, kemudian menyimpan CSV kerja.
+Buat CSV 100k dengan [script persiapan](scripts/siapkan_data_lanjutan.py) atau gunakan CSV eksperimen yang sudah kamu simpan. Sel `buat_sampel_ulang = False` dilewati secara default. Untuk mereproduksi pembuatan sampel dari sumber, unduh `creditcard.csv` asli dari Kaggle, letakkan pada `../archive/creditcard.csv`, lalu aktifkan sel tersebut. Kode menghapus duplikat, mengambil 100.000 transaksi secara stratified dengan seed 42, kemudian menyimpan CSV kerja.
 
 ### 3. Lampiran prediksi: notebook 00
 
@@ -197,6 +212,14 @@ Keduanya memprediksi seluruh 283.726 transaksi bersih, termasuk 473 fraud, tanpa
 
 ## Rujukan dan kelengkapan pengumpulan
 
-Notebook 04 memuat pemetaan bab ke panduan proyek akhir. Materi sumber tersedia pada `rujukan/panduan proyek/`, `rujukan/ppt/`, dan `rujukan/modul/`. PPT Progress 1 dan 2 mendokumentasikan tahap awal; laporan akhir memakai hasil eksperimen 100k pada notebook 04.
+Notebook 04 memuat pemetaan bab ke panduan proyek akhir. Materi sumber pada riwayat proyek berada pada `rujukan/panduan proyek/`, `rujukan/ppt/`, dan `rujukan/modul/`. PPT Progress 1 dan 2 mendokumentasikan tahap awal; laporan akhir memakai hasil eksperimen 100k pada notebook 04.
 
-Isi versi GitHub sebelumnya dipertahankan di `arsip/` beserta riwayat Git. Arsip tersebut adalah catatan historis dan dapat mengandung klaim atau konfigurasi lama yang sudah dikoreksi pada laporan utama. Rujukan teknis: [SVC](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html), [Random Forest](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html), [resampling dan leakage](https://imbalanced-learn.org/stable/common_pitfalls.html), dan [penyimpanan model](https://scikit-learn.org/stable/model_persistence.html).
+Riwayat proyek menyimpan versi lama di `arsip/` beserta riwayat Git. Arsip tersebut adalah catatan historis dan dapat mengandung klaim atau konfigurasi lama yang sudah dikoreksi pada laporan utama. Rujukan teknis: [SVC](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html), [Random Forest](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html), [resampling dan leakage](https://imbalanced-learn.org/stable/common_pitfalls.html), dan [penyimpanan model](https://scikit-learn.org/stable/model_persistence.html).
+
+## Kesimpulan eksperimen lanjutan
+
+**Acuan utama tetap RF 80k dari Notebook 04 di main.** Pada test historis yang sama, **RF 180k, 30 fitur, dan bobot asli** merupakan hasil terbaik sejauh ini: **PR-AUC 0,8045, precision 96,30%, recall 78,79%, dan F1 0,8667**. Model menemukan 26 fraud, melewatkan 7, dan menghasilkan satu alarm keliru. Dibanding acuan, ada tiga fraud tambahan yang tertangkap dengan jumlah alarm keliru yang sama.
+
+**Pemenang validasi grid RF** pada ukuran 180k adalah Notebook 08 (PR-AUC CV 0,8595). Pengujian lanjut pada ukuran penuh di Notebook 10 dan reproduksi di Notebook 11 memperoleh PR-AUC test 0,7908. Target 0,90 belum tercapai. Evaluasi calon akhir sebaiknya memakai data uji baru karena hasil di branch ini berbagi satu test historis.
+
+[Lihat penjelasan, ROC-AUC, tabel lengkap, dan langkah reproduksi](docs/eksperimen-lanjutan.md).
