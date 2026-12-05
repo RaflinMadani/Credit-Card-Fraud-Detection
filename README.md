@@ -12,7 +12,7 @@ Eksperimen utama memakai sampel stratified acak 100.000 transaksi dari sumber ya
 
 [Notebook 03](03_proyek_akhir_svm_random_forest.ipynb) menyimpan eksperimen pendahuluan 1k. [Notebook 00](00_perbandingan_model_1k_100k_dataset_full.ipynb) adalah lampiran prediksi seluruh dataset bersih memakai dua model pilihan yang sudah tersimpan. Hasil lampiran bukan pengganti hasil test terpisah pada notebook 04.
 
-## Eksperimen lanjutan di branch codex/eksperimen-fraud-rf-svm
+## Eksperimen lanjutan di branch ex
 
 Branch ini menambahkan percobaan ukuran latih, seleksi fitur, tuning RF/SVM, dan penjelasan PR-AUC. **Acuan proyek tetap RF Notebook 04 dari main**. RF 180k dari Notebook 05 memberi hasil test historis tertinggi sejauh ini.
 
