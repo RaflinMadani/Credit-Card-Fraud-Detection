@@ -1,202 +1,106 @@
-# Deteksi Transaksi Fraud Kartu Kredit Menggunakan Metode Klasifikasi
+# Eksperimen lanjutan deteksi fraud kartu kredit
 
-Proyek Akhir Praktikum Data Science 2026/2027, kelas IF-A, Program Studi Informatika, Universitas Pembangunan Nasional "Veteran" Yogyakarta.
+**Data Science IF-A · UPN "Veteran" Yogyakarta**
 
-**Dosen pengampu:** Dhimas Arief Dharmawan.
-
-## Ringkasan
-
-Proyek membandingkan SVM linear dan Random Forest untuk membantu analis memprioritaskan pemeriksaan transaksi yang berisiko fraud. **Laporan akhir utama adalah [notebook 04](04_proyek_akhir_100000_svm_random_forest.ipynb)**, dengan alur Business Understanding, Data Gathering, EDA, Cleaning, Preprocessing, Seleksi Fitur, Modeling dan Tuning, Evaluasi, serta Kesimpulan.
-
-Eksperimen utama memakai sampel stratified acak 100.000 transaksi dari sumber yang sudah dideduplikasi. Data dibagi menjadi **80.000 train dan 20.000 test**, dengan proporsi fraud tetap mendekati sumber. Model dipilih berdasarkan rata-rata PR-AUC validasi silang 5-fold pada data latih. **Random Forest terpilih**; penghematan finansial dan kesiapan operasional belum dibuktikan.
-
-[Notebook 03](03_proyek_akhir_svm_random_forest.ipynb) menyimpan eksperimen pendahuluan 1k. [Notebook 00](00_perbandingan_model_1k_100k_dataset_full.ipynb) adalah lampiran prediksi seluruh dataset bersih memakai dua model pilihan yang sudah tersimpan. Hasil lampiran bukan pengganti hasil test terpisah pada notebook 04.
-
-## Anggota tim dan kontribusi
-
-| Nama | NIM | Tanggung jawab materi | Cakupan |
-|---|---|---|---|
-| Raflin Madani | 123240078 | Business Understanding | Permasalahan fraud, stakeholder, rumusan masalah, tujuan dan metrik keberhasilan, manfaat bisnis, risiko, serta batasan proyek. |
-| Farabian Nabil Alauzi | 123240058 | Data Understanding dan Data Preprocessing | Sumber dan karakteristik dataset, arti fitur, EDA, audit kualitas dan cleaning sebelum/sesudah, pembagian data, scaling, penanganan imbalance, serta alasan seleksi fitur. |
-| Raihan Buono Putra | 123240090 | Modelling | Alasan pemilihan SVM dan Random Forest, parameter model, cross-validation, hyperparameter tuning, proses training, serta penyimpanan model dan preprocessing. |
-| Waladi Lintang Novianto | 123240065 | Evaluation dan Conclusion | Precision, recall, F1-score, PR-AUC/AP, confusion matrix dan grafik evaluasi, perbandingan serta dasar pemilihan model, interpretasi hasil bisnis, kesimpulan, keterbatasan, dan tindak lanjut. |
-
-## Pertanyaan proyek
-
-1. Bagaimana distribusi, kualitas, dan keterbatasan data transaksi?
-2. Fitur dan persiapan data apa yang digunakan beserta alasannya?
-3. Bagaimana SVM linear dan Random Forest bekerja pada data yang sangat tidak seimbang, serta apa pengaruh undersampling data latih?
-4. Model mana yang dipilih berdasarkan validasi, dan bagaimana precision, recall, F1-score, serta PR-AUC-nya pada data uji?
-
-Pertanyaan ini merupakan rumusan penelitian. Penjelasan serta jawaban terdapat dalam Business Understanding dan kesimpulan notebook 04.
-
-## Sumber data dan ketentuan penggunaan
-
-- **Dataset:** [Credit Card Fraud Detection, Kaggle — ULB Machine Learning Group](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud).
-- **Cakupan:** transaksi kartu kredit di Eropa selama dua hari pada September 2013.
-- **Sumber asli:** 284.807 transaksi, terdiri dari 492 fraud dan 284.315 normal (sekitar 0,173% fraud).
-- **Setelah deduplikasi:** 283.726 transaksi unik, terdiri dari 473 fraud dan 283.253 normal. Penghapusan mengasumsikan baris identik adalah salinan; ID transaksi asli tidak tersedia.
-- **Ketentuan penggunaan:** mengikuti informasi lisensi database dan konten pada halaman sumber Kaggle (Open Database / Database Contents). Data digunakan dengan atribusi untuk proyek akademik.
-- **Sitasi:** Andrea Dal Pozzolo, Olivier Caelen, Reid A. Johnson, dan Gianluca Bontempi. *Calibrating Probability with Undersampling for Unbalanced Classification*. IEEE Symposium on Computational Intelligence and Data Mining, 2015.
-
-### Data dictionary
-
-| Kolom | Tipe / unit | Deskripsi |
-|---|---|---|
-| `Time` | Numerik, detik | Waktu relatif sejak transaksi pertama pada sumber. |
-| `Amount` | Numerik, EUR | Nilai transaksi sesuai dokumentasi sumber. |
-| `V1`–`V28` | Numerik | Komponen PCA yang sudah disediakan sumber; variabel bisnis aslinya anonim. |
-| `Class` | Biner | Target: 0 normal, 1 fraud. Tidak digunakan sebagai fitur input. |
-
-Terdapat **31 kolom: 30 fitur input dan 1 target**. Proyek tidak menghitung ulang PCA atau membuat fitur turunan dari komponen anonim.
-
-## Struktur repository
-
-| File / folder | Fungsi |
+| Nama | NIM |
 |---|---|
-| [04_proyek_akhir_100000_svm_random_forest.ipynb](04_proyek_akhir_100000_svm_random_forest.ipynb) | Laporan akhir utama; eksperimen 100k dengan test terpisah. |
-| [03_proyek_akhir_svm_random_forest.ipynb](03_proyek_akhir_svm_random_forest.ipynb) | Laporan eksperimen pendahuluan 1k. |
-| [00_perbandingan_model_1k_100k_dataset_full.ipynb](00_perbandingan_model_1k_100k_dataset_full.ipynb) | Lampiran prediksi seluruh dataset; memuat model tersimpan tanpa training ulang. |
-| [01_eda.ipynb](01_eda.ipynb), [02_feature_selection.ipynb](02_feature_selection.ipynb), [setupV2.ipynb](setupV2.ipynb) | Riwayat EDA, seleksi fitur, dan persiapan data. Keputusan akhir mengacu notebook 04. |
-| [01_eda_representativitas_bias_uts.ipynb](01_eda_representativitas_bias_uts.ipynb) | Studi terpisah sampel acak untuk tugas UTS; bukan evaluasi sampel modeling 04. |
-| `creditcard_100000.csv` | Sampel kerja 100k: 99.833 normal dan 167 fraud. |
-| `creditcard_1000.csv` | Subset awal: 508 normal dan 492 fraud sebelum deduplikasi. |
-| `creditcard_full_clean.csv.gz` | Seluruh 283.726 transaksi bersih, dikompres tanpa mengubah isi CSV. |
-| `hasil_03_1k/`, `hasil_04_100k/` | Paket model/scaler `.joblib` dan tabel hasil eksperimen asal. |
-| `hasil_00_full/` | Audit cleaning dan ringkasan evaluasi prediksi dataset penuh. |
-| `rujukan/panduan proyek/`, `rujukan/ppt/`, `rujukan/modul/` | Panduan proyek, PPT progres, dan modul praktikum. |
-| `arsip/` | Salinan isi GitHub sebelum penyelarasan laporan akhir; versi lama tetap dipertahankan. |
-| `requirements.txt`, `.gitignore` | Dependensi dan pengecualian berkas lokal/keluaran yang dapat dibuat ulang. |
+| Farabian Nabil Alauzi | 123240058 |
+| Waladi Lintang Novianto | 123240065 |
+| Raflin Madani | 123240078 |
+| Raihan Buono Putra | 123240090 |
 
-## Cara menjalankan
+**Model pilihan eksperimen ini adalah Random Forest 180k dari Notebook 05.** Pada test historis yang sama, model ini mencapai **PR-AUC 0,8045**, menemukan **26 dari 33 fraud**, melewatkan **7 fraud**, dan menghasilkan **1 alarm keliru**. Dibanding RF dari Notebook 04, model ini menemukan **3 fraud tambahan** dengan jumlah alarm keliru yang sama.
 
-### 1. Siapkan lingkungan
+[Branch `main`](https://github.com/RaflinMadani/Credit-Card-Fraud-Detection/tree/main) mendokumentasikan percobaan lanjutan dengan Notebook 04 sebagai acuan awal.
 
-Gunakan **Python 3.12**. Lingkungan hasil tersimpan memakai Python 3.12.10 dan scikit-learn 1.9.1. Versi library analisis dan penyimpanan model dicantumkan pada `requirements.txt`.
+## Struktur direktori
 
-```bash
-git clone https://github.com/RaflinMadani/Credit-Card-Fraud-Detection.git
-cd Credit-Card-Fraud-Detection
-python -m pip install -r requirements.txt
-python -m jupyter notebook
-```
+- `04_*.ipynb` – `12_*.ipynb`: notebook inti eksperimen dan evaluasi (penomoran mengikuti urutan eksperimen aktif; draf perantara tidak disertakan).
+- [model_rf_180k_terbaik.joblib](model_rf_180k_terbaik.joblib): model Random Forest 180k terpilih dari Notebook 05.
+- `hasil_04_100k/`: model, scaler, dan hasil evaluasi acuan dari Notebook 04.
+- `archive/`: notebook, data sampel 1k, dan hasil eksperimen awal sebelum pengembangan 100k/180k.
+- [requirements.txt](requirements.txt): daftar dependensi Python yang digunakan.
 
-Notebook juga dapat dibuka melalui VS Code dengan kernel Python yang berisi dependensi tersebut. File dataset 100k dan full terkompresi berukuran di atas batas unggah browser GitHub; gunakan Git untuk mendapatkan paket lengkap. File tersebut berada di bawah batas ukuran berkas Git biasa.
+## Notebook dan cakupan percobaan
 
-### 2. Laporan utama: notebook 04
+| Notebook | Percobaan | Cakupan |
+|---|---|---|
+| [04](04_proyek_akhir_100000_svm_random_forest.ipynb) | Acuan SVM linear dan Random Forest pada sampel 100k | 80.000 latih dan 20.000 test. Mencoba distribusi asli dan dua rasio undersampling, lalu tuning 3 nilai C untuk SVM dan 4 kombinasi pohon/kedalaman untuk RF pada 5 fold. |
+| [05](05_eksperimen_fitur_dan_pr_auc_100k.ipynb) | Uji 10 vs 30 fitur, pembobotan, model alternatif, ambang, dan ukuran data | 9 konfigurasi model dilatih pada 5 fold. Skor 1 ensemble dibuat dari dua model yang sudah dilatih. Ada 15 ambang, 2 skenario komposisi latih, dan 3 ukuran latih pada uji terpisah. |
+| [07](07_grid_svm_ukuran_data_dan_fitur.ipynb) | Grid LinearSVC sepanjang 3 ukuran latih dan set 9, 10, serta 30 fitur | **135 konfigurasi × 5 fold = 675 skor validasi.** Satu pemenang per pasangan ukuran dan fitur diuji, sehingga ada 9 hasil test. |
+| [08](08_grid_rf_200k.ipynb) | Grid RF pada 180.000 latih untuk set 9, 10, dan 30 fitur | **216 konfigurasi × 5 fold = 1.080 skor validasi.** Satu pemenang per set fitur diuji, sehingga ada 3 hasil test. |
+| [12](12_rf_180k_terbaik_nb05_prediksi_full.ipynb) | Verifikasi dan perbandingan model tersimpan dari 04 dan 05 | Memuat dua model. Mengulang penilaian test lama, menilai data di luar latih masing-masing, dan membandingkan keduanya pada transaksi yang sama-sama belum dipakai untuk melatih model. |
 
-1. Buka `04_proyek_akhir_100000_svm_random_forest.ipynb` dari folder repository.
-2. Pastikan `creditcard_100000.csv` berada di folder yang sama.
-3. Gunakan **Restart Kernel and Run All** untuk mereproduksi training, validasi, tuning, dan evaluasi.
-4. Tabel/grafik hasil eksekusi yang sudah tersimpan dapat dibaca tanpa mengulang training.
+Satu konfigurasi berarti satu kombinasi parameter, ukuran latih, dan set fitur sesuai grid. Lima fold memberi lima skor validasi untuk setiap konfigurasi. Kandidat 9 dan 10 fitur dipilih dari korelasi Pearson absolut terhadap `Class` pada bagian latih tiap fold. Set 30 fitur berisi `Time`, `Amount`, dan `V1`–`V28`.
 
-CSV 100k sudah disediakan. Sel `buat_sampel_ulang = False` dilewati secara default. Untuk mereproduksi pembuatan sampel dari sumber, unduh `creditcard.csv` asli dari Kaggle, letakkan pada `../archive/creditcard.csv`, lalu aktifkan sel tersebut. Kode menghapus duplikat, mengambil 100.000 transaksi secara stratified dengan seed 42, kemudian menyimpan CSV kerja.
+## Notebook 05 dan konfigurasi yang dipilih
 
-### 3. Lampiran prediksi: notebook 00
+1. **Jumlah fitur.** Pada RF dasar dengan setelan sama, 30 fitur memperoleh PR-AUC CV **0,8344**, sedangkan 10 fitur **0,8127**. Di test historis, 30 fitur mendapat PR-AUC **0,7872** dan menemukan 23 fraud. Sepuluh fitur mendapat PR-AUC **0,7853** dan menemukan 24 fraud. Keduanya menghasilkan satu alarm keliru.
+2. **Model alternatif dan ambang.** Percobaan mencakup RF berbobot fraud 5×, Extra Trees, Histogram Gradient Boosting, serta gabungan skor RF dan boosting. Pemenang CV tahap ini adalah RF 30 fitur berbobot 5× dengan PR-AUC **0,8451**. PR-AUC test-nya **0,7849**. Pada test, menaikkan ambang kandidat ini dari 0,50 ke 0,65 mengurangi fraud yang ditemukan dari **26 ke 24**, dengan satu alarm keliru pada kedua ambang.
+3. **Pengayaan fraud A/B.** A memakai 80.000 transaksi latih asli dengan **134 fraud**. B mengganti 306 transaksi normal dengan 306 fraud unik dari luar sampel 100k, sehingga ada **440 fraud** dalam 80.000 latih. PR-AUC CV berubah dari **0,8344 ke 0,8468**, sementara PR-AUC test berubah dari **0,7872 ke 0,7801**. B menemukan 3 fraud tambahan dan menambah 3 alarm keliru pada test lama.
+4. **Ukuran latih.** Dari data B, ditambahkan transaksi normal untuk membandingkan tiga ukuran dengan pengaturan RF tetap. Semua hasil di bawah memakai test yang sama, yaitu 20.000 transaksi dengan 33 fraud.
 
-1. Buka `00_perbandingan_model_1k_100k_dataset_full.ipynb`.
-2. Pastikan `creditcard_full_clean.csv.gz` dan folder `hasil_03_1k/` serta `hasil_04_100k/` tersedia.
-3. Jalankan **Run All**. Pandas membaca file `.csv.gz` secara langsung, tanpa ekstraksi manual.
-
-Notebook 00 **tidak melatih atau melakukan tuning**. Ia memuat SVM pilihan dari 03 dan Random Forest pilihan dari 04, memakai scaler/fitur tersimpan, lalu memprediksi seluruh 283.726 baris yang sama. Prediksi per baris dibuat menjadi `hasil_00_full/hasil_prediksi_full.csv`; keluaran ini dapat dibuat ulang dan tidak wajib disertakan dalam Git. File model asal tidak ditulis ulang. Gunakan lingkungan dependensi yang sama untuk memuat model `.joblib` milik proyek.
-
-### 4. Eksperimen awal dan studi tambahan
-
-Notebook 03 memakai `creditcard_1000.csv`; setelah 19 duplikat fraud dihapus tersisa 981 transaksi, dibagi menjadi 784 train dan 197 test. Data awal diperkaya fraud sehingga proporsinya berbeda dari sumber. Model pilihan asal adalah SVM berdasarkan validasi.
-
-Notebook `01_eda_representativitas_bias_uts.ipynb` berisi studi sampel acak tersendiri dengan SMD, statistik KS, dan interval Wilson, serta memerlukan sumber penuh. Studi ini tidak membuktikan representativitas subset 1k maupun sampel stratified baru pada notebook 04. SMD lama sekitar 0,0044 tidak dipakai sebagai bukti sampel modeling baru. Klaim p-value KS tanpa output pendukung tidak digunakan dalam laporan utama.
-
-## Alur pengerjaan dan keputusan utama notebook 04
-
-### Cleaning, sampling, dan pembagian data
-
-| Tahap | Jumlah transaksi | Normal | Fraud |
-|---|---:|---:|---:|
-| Sumber asli | 284.807 | 284.315 | 492 |
-| Setelah deduplikasi | 283.726 | 283.253 | 473 |
-| Sampel kerja stratified | 100.000 | 99.833 | 167 |
-| Train (80%) | 80.000 | 79.866 | 134 |
-| Test (20%) | 20.000 | 19.967 | 33 |
-
-Sampel kerja memiliki nol missing value dan nol duplikat tersisa. Imputasi tidak diperlukan. Kandidat outlier dan Amount nol dipertahankan karena belum ada bukti salah input. Stratifikasi mempertahankan proporsi kelas mendekati sumber setelah deduplikasi; itu tidak otomatis menjamin semua pola transaksi terwakili. Tidak semua fraud sumber masuk sampel 100k.
-
-### Preprocessing dan penanganan ketidakseimbangan
-
-- Semua input numerik, sehingga encoding tambahan tidak diperlukan.
-- SVM memakai RobustScaler untuk Amount dan StandardScaler untuk Time/V1–V28; scaler di-fit hanya pada bagian latih terkait.
-- RF memakai fitur asli tanpa scaling.
-- Bandingkan distribusi train asli, fraud:normal 1:10, dan 1:20. Undersampling hanya mengambil sebagian normal dan mempertahankan semua fraud dalam bagian latih yang bersangkutan.
-- Undersampling diulang di bagian latih setiap fold; validasi dan test tetap berdistribusi alami. Pada parameter awal, strategi distribusi asli mendapat PR-AUC validasi tertinggi untuk kedua model.
-
-### Seleksi fitur
-
-Audit menggunakan Pearson terhadap Class, mutual information, dan redundansi antar-fitur pada data latih. Korelasi negatif bukan alasan otomatis menghapus fitur; hubungan linear kecil tidak meniadakan kemungkinan interaksi/nonlinearitas.
-
-Pembanding fitur memakai RF 100 pohon, max_depth=5, rasio train 1:20, serta pemilihan fitur ulang dalam setiap train fold:
-
-| Set fitur | Rata-rata PR-AUC validasi |
-|---|---:|
-| 30 fitur | 0,7377 |
-| Top 10 Pearson | 0,7540 |
-| Top 10 setelah pemeriksaan redundansi | 0,7540 |
-
-Tidak ada pasangan kandidat melewati batas |r| > 0,90, sehingga versi ringkas tetap 10 fitur dalam pembanding ini. **Eksperimen utama mempertahankan 30 fitur sebagai keputusan awal tim**, bukan karena 30 mendapat skor tertinggi pada uji terbatas tersebut. Optimasi set fitur bersama parameter merupakan tindak lanjut; tidak dibuat fitur turunan dari komponen PCA anonim.
-
-### Modeling dan pencarian parameter
-
-Lima fold stratified dibentuk dari 80.000 train. Setiap putaran memakai 64.000 latih fold dan 16.000 validasi fold; 20.000 test tetap disisihkan. Modul 6 menjadi rujukan SVM dan Modul 7 menjadi rujukan RF.
-
-Pencarian bertahap membandingkan strategi sampling pada parameter awal, lalu melakukan tuning pada strategi terpilih untuk setiap model. Ini bukan pencarian seluruh kombinasi parameter dan strategi. Pemakaian CV berulang untuk memilih konfigurasi dapat membuat skor pilihan optimistis; hasil holdout dilaporkan terpisah.
-
-| Model | Parameter tuning | Konfigurasi akhir | PR-AUC CV |
-|---|---|---|---:|
-| SVM linear | C = 0,01; 0,1; 1 | C=0,01; distribusi train asli | 0,7323 |
-| Random Forest | 100/300 pohon; depth 5/None | 100 pohon; depth=None; distribusi train asli | **0,8344** |
-
-`random_state=42` mengatur keacakan agar dapat diulang; tidak dituning. Model akhir dilatih pada seluruh 80.000 train sesuai konfigurasi pilihan. Tidak ada penyesuaian berdasarkan hasil test.
-
-## Hasil utama pada test notebook 04
-
-| Metrik | SVM linear | Random Forest |
-|---|---:|---:|
-| PR-AUC validasi terbaik | 0,7323 | **0,8344** |
-| SD PR-AUC antar-fold | 0,0974 | 0,0732 |
-| PR-AUC test | 0,6736 | **0,7872** |
-| Average Precision (AP) test | 0,6763 | **0,7818** |
-| Precision fraud | 80,00% | **95,83%** |
-| Recall fraud | **72,73%** | 69,70% |
-| F1 fraud | 0,7619 | **0,8070** |
-| Fraud ditemukan (TP) | **24** | 23 |
-| Fraud terlewat (FN) | **9** | 10 |
-| Normal salah mendapat alarm (FP) | 6 | **1** |
-
-**RF dipilih berdasarkan PR-AUC CV**, bukan karena memaksimalkan recall. Pada test, RF melewatkan satu fraud lebih banyak daripada SVM, dengan lima alarm keliru lebih sedikit. Threshold operasional dan biaya kesalahan belum ditetapkan. Test hanya berisi 33 fraud, sehingga satu kasus mengubah recall sekitar 3,03 poin persentase.
-
-Precision = TP/(TP+FP); recall = TP/(TP+FN); F1 adalah rata-rata harmonik keduanya. PR-AUC dihitung dengan integrasi trapesium kurva precision–recall, sedangkan AP menggunakan pembobotan kenaikan recall. Keduanya bukan persentase prediksi benar. PR-AUC trapesium baseline skor konstan dapat sekitar 0,5 karena interpolasi titik ujung; AP baseline sama dengan prevalensi, yaitu 0,00165 pada test ini.
-
-Grafik pada laporan meliputi confusion matrix, kurva PR, dan feature importance RF. Importance menggambarkan pengurangan impurity pohon, bukan sebab terjadinya fraud atau makna bisnis asli komponen PCA.
-
-## Lampiran prediksi seluruh dataset: notebook 00
-
-| Model tersimpan | Precision | Recall | F1 | PR-AUC | FP |
+| Ukuran latih | Fraud latih | PR-AUC test | Fraud ditemukan | Fraud terlewat | Alarm keliru |
 |---|---:|---:|---:|---:|---:|
-| SVM dari eksperimen 1k | 9,10% | **88,58%** | 0,1650 | 0,4112 | 4.187 |
-| RF dari eksperimen 100k | **96,04%** | 82,03% | **0,8848** | **0,8777** | **16** |
+| 80.000 diperkaya | 440 | 0,7801 | 26 dari 33 | 7 | 4 |
+| **180.000 diperkaya** | **440** | **0,8045** | **26 dari 33** | **7** | **1** |
+| 263.726 diperkaya | 440 | 0,7992 | 26 dari 33 | 7 | 1 |
 
-Keduanya memprediksi seluruh 283.726 transaksi bersih, termasuk 473 fraud, tanpa training ulang. **Dataset ini mencakup data latih lama**, sehingga tabel bukan evaluasi pada test independen. Algoritma dan parameter juga berbeda; selisih hasil tidak membuktikan pengaruh ukuran data latih saja. Angka lampiran tidak menggantikan hasil test notebook 04.
+**Model pilihan** berasal dari uji ukuran latih 180k yang dikembangkan dari data B. Model ini memakai **30 fitur**, **100 pohon**, `max_depth=None`, `max_features="sqrt"`, `min_samples_leaf=1`, `class_weight=None` (bobot awal 1×), dan `random_state=42`. Alarm dihitung saat skor fraud **lebih besar dari 0,50**. Model tersedia di [model_rf_180k_terbaik.joblib](model_rf_180k_terbaik.joblib).
 
-## Keterbatasan dan tindak lanjut
+## Notebook 07 dan 08
 
-- Sumber hanya dua hari pada 2013; split acak tidak mensimulasikan prediksi periode mendatang.
-- Contoh fraud train/test terbatas walaupun total baris besar; estimasi kinerja memiliki ketidakpastian.
-- Anonimisasi PCA membatasi interpretasi. Identitas kartu dan atribut sensitif tidak tersedia, sehingga ketergantungan transaksi dan fairness kelompok belum dapat diperiksa penuh.
-- Kebenaran label mengikuti penyedia dataset. Deduplikasi mengasumsikan baris identik adalah salinan.
-- Pencarian bertahap dan keputusan mempertahankan 30 fitur belum membuktikan konfigurasi optimal.
-- Skor SVM/RF belum dikalibrasi sebagai probabilitas operasional. Penentuan threshold harus menggunakan validasi dan kebutuhan biaya/kapasitas analis, bukan test.
-- Hasil belum membuktikan penghematan finansial atau kesiapan penerapan pada transaksi saat ini.
+**Notebook 07.** LinearSVC mencoba nilai C **0,001 / 0,01 / 0,1 / 1 / 10** serta bobot **asli / 5× / balanced** pada 80.000, 180.000, dan 263.726 transaksi latih. Pemenang CV memakai 80k, 30 fitur, C = 0,1, serta bobot 5× dan mendapat PR-AUC CV **0,7670**. Pada test, varian 30 fitur dari tiga ukuran sama-sama menemukan 25 dari 33 fraud. Menambah data latih menekan alarm keliru dari 13 menjadi 5.
 
-## Rujukan dan kelengkapan pengumpulan
+| LinearSVC, 30 fitur | PR-AUC test | Precision | Recall | Fraud ditemukan | Fraud terlewat | Alarm keliru |
+|---|---:|---:|---:|---:|---:|---:|
+| 80k, terbaik di CV | 0,6883 | 65,79% | 75,76% | 25 dari 33 | 8 | 13 |
+| 180k, terbaik di PR-AUC test SVM | 0,6884 | 80,65% | 75,76% | 25 dari 33 | 8 | 6 |
+| 263.726 latih | 0,6884 | 83,33% | 75,76% | 25 dari 33 | 8 | 5 |
 
-Notebook 04 memuat pemetaan bab ke panduan proyek akhir. Materi sumber tersedia pada `rujukan/panduan proyek/`, `rujukan/ppt/`, dan `rujukan/modul/`. PPT Progress 1 dan 2 mendokumentasikan tahap awal; laporan akhir memakai hasil eksperimen 100k pada notebook 04.
+**Notebook 08.** Grid mencoba 100/300 pohon, kedalaman 5/None, `max_features` sqrt/0,6/1,0, `min_samples_leaf` 1/2/4, dan bobot fraud 1×/5×. Kombinasi itu menghasilkan **72 pengaturan per set fitur**. Kandidat terbaik tiap set fitur dipilih lewat rata-rata PR-AUC validasi dan baru dinilai pada test historis.
 
-Isi versi GitHub sebelumnya dipertahankan di `arsip/` beserta riwayat Git. Arsip tersebut adalah catatan historis dan dapat mengandung klaim atau konfigurasi lama yang sudah dikoreksi pada laporan utama. Rujukan teknis: [SVC](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html), [Random Forest](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html), [resampling dan leakage](https://imbalanced-learn.org/stable/common_pitfalls.html), dan [penyimpanan model](https://scikit-learn.org/stable/model_persistence.html).
+| RF 180k berdasarkan set fitur | Pohon | Min. sampel per daun | Bobot fraud | PR-AUC CV | PR-AUC test | Precision | Fraud ditemukan | Fraud terlewat | Alarm keliru |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **30 fitur** | **100** | **1** | **5×** | **0,8595** | **0,7905** | **92,86%** | **26 dari 33** | **7** | **2** |
+| 9 fitur | 100 | 2 | 5× | 0,8423 | 0,7454 | 83,87% | 26 dari 33 | 7 | 5 |
+| 10 fitur | 300 | 1 | 5× | 0,8402 | 0,7364 | 86,67% | 26 dari 33 | 7 | 4 |
+
+Ketiga kandidat RF di tabel memakai `max_depth=None`, `max_features="sqrt"`, dan mencapai recall **78,79%**. Set 30 fitur menghasilkan paling sedikit alarm keliru di grid. Pada test historis, RF 180k Notebook 05 juga menemukan 26 fraud dan menghasilkan **1 alarm keliru**, dengan PR-AUC **0,8045**. Target eksperimen PR-AUC **0,90** belum tercapai pada test tersebut.
+
+## Notebook 12 dan hasil model pilihan
+
+### Test historis yang sama
+
+| Model | PR-AUC | AP | ROC-AUC | Precision | Recall | F1 | Fraud ditemukan | Fraud terlewat | Alarm keliru |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| RF Notebook 04 · 80k latih asli | 0,7872 | 0,7818 | 0,8915 | 95,83% | 69,70% | 0,8070 | 23 dari 33 | 10 | 1 |
+| **RF Notebook 05 · 180k latih diperkaya** | **0,8045** | **0,7998** | **0,9063** | **96,30%** | **78,79%** | **0,8667** | **26 dari 33** | **7** | **1** |
+
+Kedua model menilai 20.000 transaksi, termasuk 19.967 normal. Notebook 04 menghasilkan 24 alarm dan Notebook 05 menghasilkan 27 alarm. Ketiga alarm tambahan itu menandai fraud.
+
+### Uji setelah baris latih masing-masing dikeluarkan
+
+| Model dan kelompok uji | Transaksi | PR-AUC | Precision | Recall | Fraud ditemukan | Fraud terlewat | Alarm keliru |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| RF 04 · seluruh data di luar latih 04 | 203.726 | 0,8235 | 94,07% | 74,93% | 254 dari 339 | 85 | 16 |
+| RF 04 · di luar sampel 100k, tanpa test lama | 183.726 | 0,8275 | 93,90% | 75,49% | 231 dari 306 | 75 | 15 |
+| RF 05 · seluruh data di luar latih 05 | 103.726 | 0,7645 | 76,47% | 78,79% | 26 dari 33 | 7 | 8 |
+| RF 05 · seluruh dataset bersih, termasuk latih | 283.726 | 0,9845 | 98,31% | 98,52% | 466 dari 473 | 7 | 8 |
+
+Sampel 100k Notebook 04 memiliki **167 fraud**, terbagi menjadi **134 latih** dan **33 test lama**. Ada **306 fraud** lagi di luar sampel. Karena model 05 memakai 306 fraud itu saat training, kedua model menghadapi jumlah fraud yang berbeda pada kelompok di luar latih masing-masing. Skor **0,9845** mencakup 180.000 transaksi yang pernah dilihat RF 05 dan melaporkan hasil prediksi seluruh dataset.
+
+### Uji langsung pada transaksi yang sama
+
+| Model | Transaksi | PR-AUC | Precision | Recall | Fraud ditemukan | Fraud terlewat | Alarm keliru |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| RF Notebook 04 | 103.581 | 0,7376 | 79,31% | 69,70% | 23 dari 33 | 10 | 6 |
+| **RF Notebook 05** | **103.581** | **0,7645** | **76,47%** | **78,79%** | **26 dari 33** | **7** | **8** |
+
+Kedua model belum melihat 103.581 transaksi ini saat training. RF 05 menemukan **3 fraud tambahan** dengan biaya **2 alarm keliru tambahan**. Kami memilih RF 05 sebagai hasil eksperimen karena prioritasnya menangkap lebih banyak fraud dan PR-AUC-nya lebih tinggi pada data yang sama. Perbandingan ini masih mencakup test historis yang dipakai dalam pengembangan. Penilaian lanjutan memerlukan test baru yang belum pernah digunakan untuk memilih model.
+
+## Menjalankan Notebook 12
+
+1. Pasang dependensi dari [requirements.txt](requirements.txt). Model tersimpan memakai scikit-learn **1.9.1** dan joblib **1.6.0**.
+2. Siapkan `creditcard_full_clean.csv` dan `creditcard_100000.csv` di root proyek. Jika perlu membuat ulang CSV, sumbernya adalah [Credit Card Fraud Detection di Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud). Cara membuat dataset bersih dan sampel 100k dengan seed 42 ada pada bagian persiapan [Notebook 12](12_rf_180k_terbaik_nb05_prediksi_full.ipynb).
+3. Buka Notebook 12 dan **Run All** dengan `LATIH_ULANG = False`. Notebook memuat [model RF 05](model_rf_180k_terbaik.joblib) dan [paket model 04](hasil_04_100k/model_dan_scaler.joblib), lalu membuat tabel evaluasi dan CSV prediksi lokal. Hasil yang sudah tersimpan di notebook bisa dibaca langsung.
