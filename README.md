@@ -1,8 +1,25 @@
 # Eksperimen lanjutan deteksi fraud kartu kredit
 
+**Data Science IF-A · UPN "Veteran" Yogyakarta**
+
+| Nama | NIM |
+|---|---|
+| Farabian Nabil Alauzi | 123240058 |
+| Waladi Lintang Novianto | 123240065 |
+| Raflin Madani | 123240078 |
+| Raihan Buono Putra | 123240090 |
+
 **Model pilihan eksperimen ini adalah Random Forest 180k dari Notebook 05.** Pada test historis yang sama, model ini mencapai **PR-AUC 0,8045**, menemukan **26 dari 33 fraud**, melewatkan **7 fraud**, dan menghasilkan **1 alarm keliru**. Dibanding RF dari Notebook 04, model ini menemukan **3 fraud tambahan** dengan jumlah alarm keliru yang sama.
 
-[Branch `1`](https://github.com/RaflinMadani/Credit-Card-Fraud-Detection/tree/1) mendokumentasikan percobaan lanjutan. Notebook 04 dari [branch `main`](https://github.com/RaflinMadani/Credit-Card-Fraud-Detection/tree/main) menjadi acuan awal.
+[Branch `main`](https://github.com/RaflinMadani/Credit-Card-Fraud-Detection/tree/main) mendokumentasikan percobaan lanjutan dengan Notebook 04 sebagai acuan awal.
+
+## Struktur direktori
+
+- `04_*.ipynb` – `12_*.ipynb`: notebook inti eksperimen dan evaluasi (penomoran mengikuti urutan eksperimen aktif; draf perantara tidak disertakan).
+- [model_rf_180k_terbaik.joblib](model_rf_180k_terbaik.joblib): model Random Forest 180k terpilih dari Notebook 05.
+- `hasil_04_100k/`: model, scaler, dan hasil evaluasi acuan dari Notebook 04.
+- `archive/`: notebook, data sampel 1k, dan hasil eksperimen awal sebelum pengembangan 100k/180k.
+- [requirements.txt](requirements.txt): daftar dependensi Python yang digunakan.
 
 ## Notebook dan cakupan percobaan
 

@@ -1,0 +1,17 @@
+# Jupyter & Python
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Dataset besar (diunduh/dibuat lokal)
+creditcard.csv
+creditcard_full_clean.csv
+creditcard_100000.csv
+
+# Editor & OS
+.vscode/
+.DS_Store
+Thumbs.db
